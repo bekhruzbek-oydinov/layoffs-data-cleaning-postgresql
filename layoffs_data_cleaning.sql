@@ -64,6 +64,14 @@ ORDER BY 1;
 UPDATE layoffs_staging ls 
 SET country = TRIM(TRAILING '.' FROM country);
 
+ALTER TABLE layoffs_staging
+ALTER COLUMN percentage_laid_off TYPE NUMERIC(10,2)
+USING percentage_laid_off::NUMERIC(10,2);
+
+ALTER TABLE layoffs_staging
+ALTER COLUMN total_laid_off TYPE INTEGER
+USING total_laid_off::INTEGER;
+
 SELECT date,
 TO_DATE(date, 'MM/DD/YYYY')
 FROM layoffs_staging ls;
